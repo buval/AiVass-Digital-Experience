@@ -1,9 +1,7 @@
 /**
  * ConsentBanner — Analytics consent notice for Google Analytics 4 / Consent Mode v2.
  *
- * Only reveals itself when VITE_GA_MEASUREMENT_ID is present (analyticsActive).
- * When no Measurement ID is configured, visible stays false permanently — the
- * banner never mounts, no cookies are set, and no GA requests are made.
+ * Shown on the production site until the visitor makes a choice.
  *
  * Adds body padding-bottom while visible so the fixed banner never
  * obscures the footer or any other bottom-anchored content.

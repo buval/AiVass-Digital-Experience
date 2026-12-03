@@ -13,7 +13,7 @@ import {
 
 import { Shell } from '@/components/layout/Shell';
 import { ConsentBanner } from '@/components/consent/ConsentBanner';
-import { initGA, trackPageView } from '@/lib/analytics';
+import { initGA } from '@/lib/analytics';
 
 import Home from '@/pages/home';
 import Solutions from '@/pages/solutions';
@@ -45,19 +45,11 @@ import {
 
 const queryClient = new QueryClient();
 
-/** Tracks page_view on every Wouter route change. */
-function PageViewTracker() {
-  const [location] = useLocation();
-  useEffect(() => {
-    trackPageView(location);
-  }, [location]);
-  return null;
-}
-
 function Router() {
+  const [location] = useLocation();
+  useEffect(() => { initGA(); }, [location]);
   return (
     <Shell>
-      <PageViewTracker />
       <RoutedErrorBoundary>
         <Switch>
           <Route path="/" component={Home} />
@@ -116,10 +108,6 @@ function RoutedErrorBoundary({ children }: { children: ReactNode }) {
 }
 
 function App() {
-  useEffect(() => {
-    initGA();
-  }, []);
-
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>

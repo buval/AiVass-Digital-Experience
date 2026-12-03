@@ -4,8 +4,7 @@ import { useSeoMeta } from "@/lib/seo";
  * PRIVACY AUDIT — Updated August 10, 2026
  *
  * Analytics tools active:         Google Analytics 4 (GA4) — Consent Mode v2, deny-by-default.
- *                                 GA4 only activates when VITE_GA_MEASUREMENT_ID is configured
- *                                 with a valid G-XXXXXXXXXX measurement ID.
+ *                                 GA4 is delivered through the production Tag Manager container.
  *                                 Consent is requested via on-site ConsentBanner before any
  *                                 analytics data is collected.
  * Advertising pixels active:      None

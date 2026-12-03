@@ -1,11 +1,7 @@
 /**
  * AiVass GA4 Analytics Module
  *
- * Initializes Google Analytics 4 via gtag.js.
- * Only activates when VITE_GA_MEASUREMENT_ID is set and starts with "G-".
- * Implements Google Consent Mode v2 — analytics_storage defaults to "denied"
- * until the user explicitly grants consent via ConsentBanner.
- *
+ * Loads the production Tag Manager container after analytics consent.
  * PII POLICY: No name, email, phone, résumé URL, LinkedIn URL, assessment
  * responses, Stripe customer data, or other personal identifiers are ever
  * passed as event parameters.
@@ -20,65 +16,35 @@ declare global {
 }
 
 // ── Constants ────────────────────────────────────────────────────────────────
-const GA_ID = (import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined) ?? "";
-const VALID_ID = /^G-[A-Z0-9]+$/.test(GA_ID);
-
+const CONTAINER_ID = "GTM-59H7LPMD";
 export const CONSENT_KEY = "aivass_analytics_consent";
-
-// ── Internal gtag wrapper ────────────────────────────────────────────────────
-function gtag(...args: unknown[]) {
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push(args);
-}
-
-// Expose on window so the inline script in index.html and any deferred calls
-// always reference the same queue.
-if (typeof window !== "undefined") {
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = gtag;
-}
-
-// ── Initialization ───────────────────────────────────────────────────────────
+export const analyticsActive = typeof window !== "undefined" && window.location.hostname === "aivass.com";
 let initialized = false;
 
-export function initGA() {
-  if (!VALID_ID || initialized) return;
-  initialized = true;
-
-  // Consent Mode v2: set defaults BEFORE loading gtag.js
-  // Restore previously stored preference immediately so returning visitors
-  // are not re-prompted unnecessarily.
-  const stored = localStorage.getItem(CONSENT_KEY);
-  const analyticsGranted = stored === "granted";
-
-  gtag("consent", "default", {
-    analytics_storage: analyticsGranted ? "granted" : "denied",
-    ad_storage: "denied", // AiVass does not use advertising technologies
-    wait_for_update: 500,
-  });
-
-  // Dynamically load the gtag.js script
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
-  document.head.appendChild(script);
-
-  gtag("js", new Date());
-  gtag("config", GA_ID, {
-    send_page_view: false,  // page_view is sent manually on route change
-    anonymize_ip: true,
-  });
+function publicPage() {
+  return !/^\/(?:download|my-downloads|order-success|order-cancel)(?:\/|$)/.test(window.location.pathname);
 }
 
-// ── Consent ──────────────────────────────────────────────────────────────────
+export function initGA() {
+  if (!analyticsActive || initialized || !publicPage() || getStoredConsent() !== "granted") return;
+  initialized = true;
+  window.gtag("consent", "update", { analytics_storage: "granted" });
+  window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtm.js?id=${CONTAINER_ID}`;
+  document.head.appendChild(script);
+}
+
 export function grantAnalyticsConsent() {
   localStorage.setItem(CONSENT_KEY, "granted");
-  gtag("consent", "update", { analytics_storage: "granted" });
+  if (initialized) window.gtag("consent", "update", { analytics_storage: "granted" });
+  else initGA();
 }
 
 export function denyAnalyticsConsent() {
   localStorage.setItem(CONSENT_KEY, "denied");
-  gtag("consent", "update", { analytics_storage: "denied" });
+  window.gtag("consent", "update", { analytics_storage: "denied" });
 }
 
 export function getStoredConsent(): "granted" | "denied" | null {
@@ -87,21 +53,12 @@ export function getStoredConsent(): "granted" | "denied" | null {
   return null;
 }
 
-// ── Page view ────────────────────────────────────────────────────────────────
-export function trackPageView(path: string) {
-  if (!VALID_ID) return;
-  gtag("event", "page_view", {
-    page_path: path,
-    page_location: window.location.origin + path,
-  });
-}
-
 // ── Event helpers ─────────────────────────────────────────────────────────────
 type EventParams = Record<string, string | number | boolean>;
 
 function track(eventName: string, params?: EventParams) {
-  if (!VALID_ID) return;
-  gtag("event", eventName, params ?? {});
+  if (!initialized || !publicPage() || getStoredConsent() !== "granted") return;
+  window.gtag("event", eventName, params ?? {});
 }
 
 /** Nav "Start a Conversation" button */
@@ -133,6 +90,3 @@ export const trackInsightView = (stream: string) =>
 /** Outbound social link clicks */
 export const trackSocialClick = (platform: string) =>
   track("outbound_social_click", { platform });
-
-// ── Status ────────────────────────────────────────────────────────────────────
-export const analyticsActive = VALID_ID;
