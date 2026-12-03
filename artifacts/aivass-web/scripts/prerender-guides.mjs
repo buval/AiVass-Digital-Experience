@@ -112,7 +112,7 @@ for (const guide of allGuides) {
   const staticBody = [
     `<article>`,
     `<nav aria-label="Breadcrumb"><a href="https://aivass.com/">Home</a> › <a href="https://aivass.com/guides">Guides</a> › ${esc(guide.name)}</nav>`,
-    `<h1>${esc(guide.name)}</h1>`,
+    `<h1>${esc(guide.searchTitle)}</h1>`,
     `<p><strong>${esc(guide.subtitle)}</strong></p>`,
     `<p>${esc(guide.description)}</p>`,
     `<p>Price: <span>${esc(priceFormatted)}</span> · ${esc(guide.pageCount.toString())} pages</p>`,
@@ -123,6 +123,11 @@ for (const guide of allGuides) {
           `<ul>${guide.learningPoints.map((pt) => `<li>${esc(pt)}</li>`).join("")}</ul>`,
         ]
       : []),
+    ...(guide.evidenceExample ? [
+      `<h2>${esc(guide.evidenceExample.question)}</h2>`,
+      `<p>${esc(guide.evidenceExample.answer)}</p>`,
+      '<p>Official guidance: <a href="https://www.uscis.gov/policy-manual/volume-6-part-f-chapter-2">USCIS Policy Manual on extraordinary ability</a>.</p>',
+    ] : []),
     ...(guide.sampleSlug ? [`<p><a href="/samples/${esc(guide.sampleSlug)}-sample.pdf">Read a sample of ${esc(guide.name)}</a></p>`] : []),
     `<p><a href="/guides">Compare all EB-1A guides</a></p>`,
     `</article>`,

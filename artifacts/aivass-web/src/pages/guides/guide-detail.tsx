@@ -111,7 +111,7 @@ export default function GuideDetail() {
           <div className="wrap">
             <div className="eyebrow text-ox-light mb-4">{guide.category}</div>
             <h1 className="font-serif text-[36px] md:text-[60px] text-cream leading-none tracking-[-0.05em]">
-              {guide.name}
+              {guide.searchTitle}
             </h1>
             {guide.heroTagline && (
               <p className="mt-4 max-w-[560px] text-[15px] md:text-[18px] text-cream/85 leading-[1.5]">
@@ -167,6 +167,14 @@ export default function GuideDetail() {
                 ))}
               </ul>
             </div>
+
+            {guide.evidenceExample && (
+              <section className="mb-10">
+                <h2 className="font-serif text-[23px] text-navy mb-3">{guide.evidenceExample.question}</h2>
+                <p className="text-[15px] text-navy-mid leading-[1.7]">{guide.evidenceExample.answer}</p>
+                <p className="mt-4 text-sm">Official guidance: <a className="link-under" href="https://www.uscis.gov/policy-manual/volume-6-part-f-chapter-2">USCIS Policy Manual on extraordinary ability</a>.</p>
+              </section>
+            )}
 
             {/* Page count */}
             <div className="text-[11px] tracking-[0.15em] uppercase text-grey border-t border-navy/10 pt-6">
