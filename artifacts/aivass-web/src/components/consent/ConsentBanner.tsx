@@ -61,9 +61,8 @@ export function ConsentBanner() {
     >
       <div className="max-w-[1360px] mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4 md:gap-8">
         <p className="text-[12px] md:text-[13px] text-ox-light leading-[1.6] max-w-[640px]">
-          AiVass uses Google Analytics to understand how people use this website.
-          Analytics does not collect your name, email, assessment responses, or
-          other personal information.{" "}
+          With your permission, AiVass uses Google Analytics and Microsoft Clarity
+          to understand how visitors use the site, including through heatmaps and session recordings.{" "}
           <a
             href="/privacy#cookies"
             className="underline underline-offset-2 hover:text-cream transition-colors"

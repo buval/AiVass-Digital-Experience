@@ -3,7 +3,7 @@ import { useSeoMeta } from "@/lib/seo";
 /**
  * PRIVACY AUDIT — Updated August 10, 2026
  *
- * Analytics tools active:         Google Analytics 4 (GA4) — Consent Mode v2, deny-by-default.
+ * Analytics tools active:         Google Analytics 4 (GA4) and Microsoft Clarity, opt-in.
  *                                 GA4 is delivered through the production Tag Manager container.
  *                                 Consent is requested via on-site ConsentBanner before any
  *                                 analytics data is collected.
@@ -171,7 +171,7 @@ export default function Privacy() {
             </p>
             <p className="mt-3">
               <strong className="font-medium text-navy">Analytics:</strong> When you consent via the on-site analytics banner,
-              AiVass activates Google Analytics 4 (GA4) under Google's Consent Mode v2. GA4 processes anonymized page-view
+              AiVass activates Google Analytics 4 (GA4) under Google's Consent Mode v2. Microsoft Clarity provides heatmaps and session recordings. GA4 processes page-view
               events, click interactions and basic session data. No analytics data is transmitted before you grant consent.
               You may withdraw consent at any time; the preference is stored locally in your browser.
             </p>
@@ -249,7 +249,7 @@ export default function Privacy() {
             <ul className="mt-2 space-y-1">
               <li>Payment processing, such as Stripe</li>
               <li>Scheduling and meetings, such as Google Calendar and Google Meet</li>
-              <li>Website analytics, such as Google Analytics 4 (activated only with user consent)</li>
+              <li>Website analytics, including Google Analytics 4 and Microsoft Clarity (activated only with user consent)</li>
               <li>Website hosting and infrastructure</li>
               <li>Email and business communications</li>
               <li>Document or cloud-storage tools where applicable</li>
@@ -286,6 +286,12 @@ export default function Privacy() {
               <code className="text-[12px] bg-paper px-1 py-0.5">_ga_*</code>) to support measurement of page views,
               user sessions and interaction events. Analytics storage defaults to <em>denied</em> until you grant consent.
               If you decline or withdraw consent, GA4 cookies are not set and no analytics data is transmitted.
+            </p>
+            <p className="mt-4">
+              <strong className="font-medium text-navy">Microsoft Clarity:</strong> With your consent, Clarity uses
+              analytics cookies and records how visitors click, scroll and navigate. AiVass uses heatmaps and
+              session recordings to improve the website. Clarity advertising storage is disabled. See the{" "}
+              <a href="https://privacy.microsoft.com/privacystatement" className="link-under text-oxblood">Microsoft Privacy Statement</a>.
             </p>
             <p className="mt-4">
               GA4 data is processed by Google LLC subject to Google's privacy practices:{" "}

@@ -10,6 +10,7 @@
 // ── Types ────────────────────────────────────────────────────────────────────
 declare global {
   interface Window {
+    clarity?: ((...args: unknown[]) => void) & { q?: unknown[][] };
     dataLayer: unknown[];
     gtag: (...args: unknown[]) => void;
   }
@@ -25,9 +26,21 @@ function publicPage() {
   return !/^\/(?:download|my-downloads|order-success|order-cancel)(?:\/|$)/.test(window.location.pathname);
 }
 
+function loadClarity() {
+  window.clarity ??= function (...args) {
+    (window.clarity!.q ??= []).push(args);
+  };
+  window.clarity("consentv2", { analytics_Storage: "granted", ad_Storage: "denied" });
+  const tag = document.createElement("script");
+  tag.async = true;
+  tag.src = "https://www.clarity.ms/tag/znz9zwif2h";
+  document.head.appendChild(tag);
+}
+
 export function initGA() {
   if (!analyticsActive || initialized || !publicPage() || getStoredConsent() !== "granted") return;
   initialized = true;
+  loadClarity();
   window.gtag("consent", "update", { analytics_storage: "granted" });
   window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
   const script = document.createElement("script");
@@ -37,19 +50,25 @@ export function initGA() {
 }
 
 export function grantAnalyticsConsent() {
-  localStorage.setItem(CONSENT_KEY, "granted");
-  if (initialized) window.gtag("consent", "update", { analytics_storage: "granted" });
+  localStorage.setItem(CONSENT_KEY, "granted-v2");
+  if (initialized) {
+    window.gtag("consent", "update", { analytics_storage: "granted" });
+    window.clarity?.("consentv2", { analytics_Storage: "granted", ad_Storage: "denied" });
+  }
   else initGA();
 }
 
 export function denyAnalyticsConsent() {
   localStorage.setItem(CONSENT_KEY, "denied");
+  window.clarity?.("consentv2", { analytics_Storage: "denied", ad_Storage: "denied" });
   window.gtag("consent", "update", { analytics_storage: "denied" });
 }
 
 export function getStoredConsent(): "granted" | "denied" | null {
   const v = localStorage.getItem(CONSENT_KEY);
-  if (v === "granted" || v === "denied") return v;
+  // Ask again when the previous grant covered Google Analytics alone.
+  if (v === "granted-v2") return "granted";
+  if (v === "denied") return "denied";
   return null;
 }
 
