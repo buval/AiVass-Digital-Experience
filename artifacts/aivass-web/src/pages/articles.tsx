@@ -1,14 +1,10 @@
+import { pageSeo } from "@/data/page-seo";
 import { Link } from "wouter";
 import { ARTICLES } from "@/data/articles";
 import { useSeoMeta } from "@/lib/seo";
 
 export default function Articles() {
-  useSeoMeta({
-    title: "Articles — Analysis & Strategy",
-    description:
-      "Long-form strategic thinking on transformation, capability architecture, and the intelligent future. All AiVass articles are free and indexed for search and AI discovery.",
-    canonical: "https://aivass.com/insights/articles",
-  });
+  useSeoMeta(pageSeo.articles);
 
   return (
     <div className="min-h-screen bg-cream">

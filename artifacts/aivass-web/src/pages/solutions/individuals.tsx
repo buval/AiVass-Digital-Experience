@@ -1,3 +1,4 @@
+import { pageSeo } from "@/data/page-seo";
 import { Link } from "wouter";
 import { Triad } from "@/components/brand/Triad";
 import { STRATEGIC_ASSESSMENT_URL } from "@/config/booking";
@@ -5,11 +6,7 @@ import { useSeoMeta } from "@/lib/seo";
 import { trackAssessmentClick } from "@/lib/analytics";
 
 export default function Individuals() {
-  useSeoMeta({
-    title: "For Individuals — Build Your Extraordinary Ability Profile",
-    description: "AiVass works with individuals building EB-1A extraordinary ability profiles. Explore, assess, and receive your recommended pathway with strategic evidence architecture.",
-    canonical: "https://aivass.com/solutions/individuals",
-  });
+  useSeoMeta(pageSeo.individuals);
   return (
     <div className="min-h-screen bg-cream">
       {/* BREADCRUMB */}
