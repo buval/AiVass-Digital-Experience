@@ -6,6 +6,8 @@
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
   "preview_urls": false,
+  // Branch previews serve static pages without access to orders or paid guides.
+  "previews": {},
   "assets": {
     "directory": "artifacts/aivass-web/dist/public",
     "binding": "ASSETS",
