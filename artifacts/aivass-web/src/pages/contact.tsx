@@ -1,3 +1,4 @@
+import { pageSeo } from "@/data/page-seo";
 import { useEffect, useRef } from "react";
 import { STRATEGIC_ASSESSMENT_URL } from "@/config/booking";
 import { usePressFeedback } from "@/lib/use-press-feedback";
@@ -84,11 +85,7 @@ function ConstellationMark() {
 /* ─── Page ──────────────────────────────────────────────────────── */
 export default function Contact() {
   const { isPressed, press } = usePressFeedback();
-  useSeoMeta({
-    title: "Connect — Begin the Architecture",
-    description: "Start a conversation with AiVass. Book a Strategic Profile Assessment for individuals, or discuss a partnership for businesses and organizations.",
-    canonical: "https://aivass.com/connect",
-  });
+  useSeoMeta(pageSeo.contact);
 
   return (
     <div className="relative bg-navy min-h-screen flex flex-col overflow-hidden">

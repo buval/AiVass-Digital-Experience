@@ -1,13 +1,10 @@
+import { pageSeo } from "@/data/page-seo";
 import { Link } from "wouter";
 import { useSeoMeta } from "@/lib/seo";
 import { trackDiscussPartnership } from "@/lib/analytics";
 
 export default function Organizations() {
-  useSeoMeta({
-    title: "For Organizations — Capability Infrastructure for AI Transformation",
-    description: "AiVass builds AI capability programs, workforce enablement, intelligent operating systems, and enterprise transformation architecture for organizations.",
-    canonical: "https://aivass.com/solutions/organizations",
-  });
+  useSeoMeta(pageSeo.organizations);
   return (
     <div className="min-h-screen">
       {/* SECTION A: HERO (Paper) */}

@@ -1,13 +1,10 @@
+import { pageSeo } from "@/data/page-seo";
 import { Link } from "wouter";
 import { useSeoMeta } from "@/lib/seo";
 import { trackDiscussPartnership } from "@/lib/analytics";
 
 export default function Businesses() {
-  useSeoMeta({
-    title: "For Businesses — From Activity to Architecture",
-    description: "AiVass helps businesses turn ambition into intelligent systems, coherent workflows and technology-enabled transformation. AI capability, GTM, and operating architecture.",
-    canonical: "https://aivass.com/solutions/businesses",
-  });
+  useSeoMeta(pageSeo.businesses);
   return (
     <div className="min-h-screen">
       {/* SECTION A: HERO (Navy) */}
