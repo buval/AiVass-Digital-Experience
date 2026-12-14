@@ -55,7 +55,5 @@
   <!-- Other pages -->
   <url><loc>https://aivass.com/about</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://aivass.com/contact</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://aivass.com/legal</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://aivass.com/privacy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 
 </urlset>
