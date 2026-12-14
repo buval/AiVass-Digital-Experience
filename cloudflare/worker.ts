@@ -601,6 +601,20 @@ export function createWorker(overrides: Partial<Services> = {}) {
     async fetch(request: Request, env: Env): Promise<Response> {
       const url = new URL(request.url);
       const path = url.pathname;
+      const legacyPath = path.replace(/\/$/, "");
+      if (legacyPath === "/home" || legacyPath === "/individuals") {
+        const destination = legacyPath === "/home" ? "/" : "/solutions/individuals";
+        return new Response(null, {
+          status: 301,
+          headers: { Location: destination + url.search },
+        });
+      }
+      if (legacyPath === "/category/tech-support") {
+        return new Response(
+          '<!doctype html><html lang="en"><title>Page not found — AiVass</title><h1>Page not found</h1><p>This category is no longer available.</p><a href="/">Visit AiVass</a></html>',
+          { status: 404, headers: { "Content-Type": "text/html; charset=utf-8" } },
+        );
+      }
       if (path.startsWith("/samples/")) return sampleResponse(request, env);
       if (/^\/(articles|blog)(\/|$)/.test(path)) {
         const match = path.match(/^\/(articles|blog)(?:\/([^/]+))?\/?$/);
